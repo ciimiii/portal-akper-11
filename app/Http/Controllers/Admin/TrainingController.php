@@ -19,8 +19,8 @@ class TrainingController extends Controller
         $this->authorize('viewAny', Training::class);
 
         $search = trim((string) $request->query('q', ''));
-        $type = (string) $request->query('jenis', '');
-        $status = (string) $request->query('status', '');
+        $type = strtolower(trim((string) $request->query('jenis', '')));
+        $status = str_replace(' ', '-', strtolower(trim((string) $request->query('status', ''))));
 
         $trainings = Training::query()
             ->when($search !== '', fn ($query) => $query->where(function ($sub) use ($search) {

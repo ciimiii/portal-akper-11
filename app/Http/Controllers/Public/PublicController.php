@@ -186,9 +186,9 @@ class PublicController extends Controller
     public function pelatihan(Request $request): View
     {
         $query = trim((string) $request->query('q', ''));
-        $jenis = (string) $request->query('jenis', 'semua');
+        $jenis = strtolower(trim((string) $request->query('jenis', 'semua')));
         $jenis = in_array($jenis, ['semua', Training::TYPE_PELATIHAN, Training::TYPE_SERTIFIKASI], true) ? $jenis : 'semua';
-        $status = (string) $request->query('status', 'semua');
+        $status = str_replace(' ', '-', strtolower(trim((string) $request->query('status', 'semua'))));
         $status = in_array($status, ['semua', 'akan-datang', 'berlangsung', 'selesai'], true) ? $status : 'semua';
 
         $trainings = Training::query()
