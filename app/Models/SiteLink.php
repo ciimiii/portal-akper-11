@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\SiteLinkFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+#[Fillable(['label', 'href', 'sort_order', 'is_published'])]
+class SiteLink extends Model
+{
+    /** @use HasFactory<SiteLinkFactory> */
+    use HasFactory;
+
+    protected function casts(): array
+    {
+        return [
+            'sort_order' => 'integer',
+            'is_published' => 'boolean',
+        ];
+    }
+
+    /** @param Builder<SiteLink> $query */
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true);
+    }
+
+    /** @param Builder<SiteLink> $query */
+    public function scopeOrdered(Builder $query): Builder
+    {
+        return $query->orderBy('sort_order')->orderBy('id');
+    }
+}
