@@ -20,15 +20,16 @@ class PortalContentSeeder extends Seeder
 {
     public function run(): void
     {
-        $editor = User::query()->firstOrCreate(
-            ['email' => 'editor@banuasehat.test'],
-            [
-                'name' => 'Editor Konten',
-                'password' => Hash::make(Str::random(32)),
-                'role' => User::ROLE_EDITOR,
-                'email_verified_at' => now(),
-            ],
-        );
+        $editor = User::query()->where('role', User::ROLE_EDITOR)->first()
+            ?? User::query()->firstOrCreate(
+                ['email' => 'editor@banuasehat.test'],
+                [
+                    'name' => 'Editor Konten',
+                    'password' => Hash::make(Str::random(32)),
+                    'role' => User::ROLE_EDITOR,
+                    'email_verified_at' => now(),
+                ],
+            );
 
         $this->upsertRows(HeroSlide::class, $this->heroSlides(), 'title');
         $this->upsertRows(Page::class, $this->pages(), 'key');
