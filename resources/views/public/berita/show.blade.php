@@ -16,8 +16,8 @@
                         <p class="font-body text-body-sm text-light-on-surface-variant">Oleh {{ $post['author'] }} &bull; Dibaca {{ $post['views'] }} kali</p>
                     </div>
 
-                    @if ($post['image_path'])
-                        <img src="{{ asset($post['image_path']) }}" alt="{{ $post['title'] }}" class="h-60 w-full rounded-lg object-cover lg:h-80">
+                    @if (! empty($post['image_url']))
+                        <img src="{{ $post['image_url'] }}" alt="{{ $post['title'] }}" class="h-60 w-full rounded-lg object-cover lg:h-80">
                     @endif
 
                     <div class="flex max-w-prose flex-col gap-4">

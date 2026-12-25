@@ -20,8 +20,10 @@
         <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 lg:px-8">
             @if ($featured)
                 <div class="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface shadow-card lg:grid lg:grid-cols-12">
-                    <img src="{{ asset($featured['image_path']) }}" alt="{{ $featured['name'] }}"
-                         class="h-60 w-full object-cover lg:col-span-6 lg:h-[360px]">
+                    @if (! empty($featured['image_url']))
+                        <img src="{{ $featured['image_url'] }}" alt="{{ $featured['name'] }}"
+                             class="h-60 w-full object-cover lg:col-span-6 lg:h-[360px]">
+                    @endif
                     <div class="flex flex-col justify-center gap-3 p-6 lg:col-span-6 lg:p-10">
                         <span class="self-start rounded-full bg-light-secondary-container px-3 py-1 font-label text-label-sm text-light-on-secondary-container">Fasilitas Utama</span>
                         <h2 class="font-headline text-headline-md text-light-on-surface">{{ $featured['name'] }}</h2>

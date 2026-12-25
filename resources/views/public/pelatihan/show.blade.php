@@ -11,7 +11,9 @@
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
                 <div class="flex flex-col gap-6 lg:col-span-8">
                     <div class="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface shadow-card">
-                        <img src="{{ asset($training['image_path']) }}" alt="{{ $training['title'] }}" class="h-56 w-full object-cover lg:h-72">
+                        @if (! empty($training['image_url']))
+                            <img src="{{ $training['image_url'] }}" alt="{{ $training['title'] }}" class="h-56 w-full object-cover lg:h-72">
+                        @endif
                         <div class="flex flex-col gap-4 p-6 lg:p-8">
                             <div class="flex flex-wrap items-center gap-3">
                                 <span @class([
@@ -55,7 +57,7 @@
                             </div>
                             <div class="flex flex-col gap-1 rounded-lg bg-light-surface-container-low p-4">
                                 <dt class="font-label text-label-md text-light-on-surface-variant">Nama Sertifikat</dt>
-                                <dd class="font-title text-title-md text-light-on-surface">{{ $training['certificate_name'] }}</dd>
+                                <dd class="font-title text-title-md text-light-on-surface">{{ $training['certificate_name'] ?: '—' }}</dd>
                             </div>
                         </dl>
                     </section>
@@ -95,14 +97,16 @@
                         </div>
                     </div>
 
-                    <a href="mailto:{{ $training['contact'] }}?subject={{ rawurlencode('Informasi Pendaftaran '.$training['title'].' ('.$training['code'].')') }}"
-                       class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary shadow-sm hover:bg-light-primary-container">
-                        <span>Hubungi Panitia</span>
-                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
-                    </a>
-                    <p class="font-body text-body-sm text-light-on-surface-variant text-center">
-                        Pendaftaran dan informasi kuota menghubungi panitia melalui {{ $training['contact'] }}.
-                    </p>
+                    @if (! empty($training['contact']))
+                        <a href="mailto:{{ $training['contact'] }}?subject={{ rawurlencode('Informasi Pendaftaran '.$training['title'].' ('.$training['code'].')') }}"
+                           class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary shadow-sm hover:bg-light-primary-container">
+                            <span>Hubungi Panitia</span>
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                        </a>
+                        <p class="font-body text-body-sm text-light-on-surface-variant text-center">
+                            Pendaftaran dan informasi kuota menghubungi panitia melalui {{ $training['contact'] }}.
+                        </p>
+                    @endif
                 </aside>
             </div>
         </div>

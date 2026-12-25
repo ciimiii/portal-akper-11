@@ -2,10 +2,20 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\PortalContentSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(PortalContentSeeder::class);
+    }
+
     #[\PHPUnit\Framework\Attributes\DataProvider('publicPages')]
     public function test_halaman_publik_dapat_diakses(string $routeName, string $expectedText, array $params = []): void
     {

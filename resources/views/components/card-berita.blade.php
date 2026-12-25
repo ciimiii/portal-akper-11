@@ -2,8 +2,8 @@
 
 <a href="{{ $post['url'] }}"
    class="group flex h-full flex-col overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface shadow-card transition-colors duration-150 ease-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-    @if ($post['image_path'])
-        <img src="{{ asset($post['image_path']) }}" alt="{{ $post['title'] }}"
+    @if (! empty($post['image_url']))
+        <img src="{{ $post['image_url'] }}" alt="{{ $post['title'] }}"
              @class([
                  'w-full object-cover',
                  'h-44' => $compact,

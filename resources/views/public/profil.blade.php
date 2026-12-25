@@ -19,8 +19,14 @@
         <div class="mx-auto max-w-7xl px-4 lg:px-8">
             <div class="grid grid-cols-1 items-center gap-8 rounded-xl border border-light-outline-variant bg-light-surface p-6 shadow-card lg:grid-cols-12 lg:gap-10 lg:p-10">
                 <div class="lg:col-span-4">
-                    <img src="{{ asset($director['portrait_path']) }}" alt="{{ $director['name'] }}"
-                         class="h-56 w-full rounded-lg border border-light-outline-variant object-cover lg:h-[340px]">
+                    @if (! empty($director['portrait_url']))
+                        <img src="{{ $director['portrait_url'] }}" alt="{{ $director['name'] }}"
+                             class="h-56 w-full rounded-lg border border-light-outline-variant object-cover lg:h-[340px]">
+                    @else
+                        <div class="flex h-56 w-full items-center justify-center rounded-lg border border-light-outline-variant bg-light-surface-container text-light-primary lg:h-[340px]">
+                            <span class="material-symbols-outlined text-[48px]" aria-hidden="true">person</span>
+                        </div>
+                    @endif
                 </div>
                 <div class="flex flex-col gap-4 lg:col-span-8">
                     <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Sambutan Direktur</span>

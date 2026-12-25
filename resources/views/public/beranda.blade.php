@@ -2,6 +2,7 @@
     <x-slot:title>Beranda</x-slot:title>
 
     {{-- 1. Hero Slider --}}
+    @if (count($slides) > 0)
     <section id="beranda"
              x-data="heroSlider(@js($slides))"
              class="border-b border-light-outline-variant bg-light-surface py-10 lg:py-12">
@@ -55,8 +56,8 @@
 
                 <div class="lg:col-span-6">
                     <div class="relative overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-low shadow-hero lg:rounded-xl">
-                        <img :src="'{{ asset('') }}' + current.image_path" :alt="current.title"
-                             src="{{ asset($slides[0]['image_path']) }}"
+                        <img :src="current.image_url" :alt="current.title"
+                             src="{{ $slides[0]['image_url'] }}"
                              alt="{{ $slides[0]['title'] }}"
                              class="h-52 w-full object-cover lg:h-[420px]">
                         <div class="flex items-center justify-between gap-3 border-t border-light-outline-variant bg-light-surface-container-low px-4 py-3 lg:absolute lg:bottom-4 lg:left-4 lg:right-4 lg:rounded-lg lg:border lg:bg-light-surface/95 lg:px-5 lg:py-3.5">
@@ -71,14 +72,21 @@
             </div>
         </div>
     </section>
+    @endif
 
     {{-- 2. Sambutan Direktur --}}
     <section class="bg-light-surface-container-low py-10 lg:py-section">
         <div class="mx-auto max-w-7xl px-4 lg:px-8">
             <div class="grid grid-cols-1 items-center gap-6 rounded-lg border border-light-outline-variant bg-light-surface p-5 shadow-card lg:grid-cols-12 lg:gap-10 lg:rounded-xl lg:p-10">
                 <div class="flex justify-center lg:col-span-4 lg:justify-start">
-                    <img src="{{ asset($director['portrait_path']) }}" alt="{{ $director['name'] }}"
-                         class="h-24 w-24 rounded-full border border-light-outline-variant object-cover lg:h-[340px] lg:w-full lg:rounded-lg">
+                    @if (! empty($director['portrait_url']))
+                        <img src="{{ $director['portrait_url'] }}" alt="{{ $director['name'] }}"
+                             class="h-24 w-24 rounded-full border border-light-outline-variant object-cover lg:h-[340px] lg:w-full lg:rounded-lg">
+                    @else
+                        <div class="flex h-24 w-24 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container text-light-primary lg:h-[340px] lg:w-full lg:rounded-lg">
+                            <span class="material-symbols-outlined text-[48px]" aria-hidden="true">person</span>
+                        </div>
+                    @endif
                 </div>
                 <div class="flex flex-col gap-4 lg:col-span-8">
                     <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Sambutan Direktur</span>
@@ -223,7 +231,9 @@
 
                 @if ($featured)
                     <div class="overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface shadow-card lg:col-span-6">
-                        <img src="{{ asset($featured['image_path']) }}" alt="{{ $featured['name'] }}" class="h-60 w-full object-cover">
+                        @if (! empty($featured['image_url']))
+                            <img src="{{ $featured['image_url'] }}" alt="{{ $featured['name'] }}" class="h-60 w-full object-cover">
+                        @endif
                         <div class="flex flex-col gap-2 p-6">
                             <h3 class="font-title text-title-lg text-light-on-surface">{{ $featured['name'] }}</h3>
                             <p class="font-body text-body-md text-light-on-surface-variant">{{ $featured['description'] }}</p>
